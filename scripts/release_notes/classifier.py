@@ -1,6 +1,6 @@
 import argparse
+import json
 import math
-import pickle
 import random
 from dataclasses import dataclass
 from itertools import chain
@@ -196,9 +196,9 @@ def get_train_val_data(data_folder: Path, regen_data: bool, train_percentage=0.9
 
 
 def get_author_map(data_folder: Path, regen_data, assert_stored=False):
-    if not regen_data and Path(data_folder / "author_map.pkl").exists():
-        with open(data_folder / "author_map.pkl", "rb") as f:
-            return pickle.load(f)
+    if not regen_data and Path(data_folder / "author_map.json").exists():
+        with open(data_folder / "author_map.json", "r") as f:
+            return json.load(f)
     else:
         if assert_stored:
             raise FileNotFoundError(
@@ -209,15 +209,15 @@ def get_author_map(data_folder: Path, regen_data, assert_stored=False):
         authors = all_data.author.unique().tolist()
         authors.append(UNKNOWN_TOKEN)
         author_map = {author: i for i, author in enumerate(authors)}
-        with open(data_folder / "author_map.pkl", "wb") as f:
-            pickle.dump(author_map, f)
+        with open(data_folder / "author_map.json", "w") as f:
+            json.dump(author_map, f)
         return author_map
 
 
 def get_file_map(data_folder: Path, regen_data, assert_stored=False):
-    if not regen_data and Path(data_folder / "file_map.pkl").exists():
-        with open(data_folder / "file_map.pkl", "rb") as f:
-            return pickle.load(f)
+    if not regen_data and Path(data_folder / "file_map.json").exists():
+        with open(data_folder / "file_map.json", "r") as f:
+            return json.load(f)
     else:
         if assert_stored:
             raise FileNotFoundError(
@@ -235,8 +235,8 @@ def get_file_map(data_folder: Path, regen_data, assert_stored=False):
         all_files.append(Path(UNKNOWN_TOKEN))
         file_set = build_file_set(all_files, MAX_LEN_FILE)
         file_map = {file: i for i, file in enumerate(file_set)}
-        with open(data_folder / "file_map.pkl", "wb") as f:
-            pickle.dump(file_map, f)
+        with open(data_folder / "file_map.json", "w") as f:
+            json.dump(file_map, f)
         return file_map
 
 
